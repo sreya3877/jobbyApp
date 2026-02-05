@@ -1,20 +1,12 @@
-import React from 'react'
-import {Route, Redirect} from 'react-router-dom'
 import Cookies from 'js-cookie'
+import {Redirect, Route} from 'react-router-dom'
 
-class ProtectedRoute extends React.Component {
-  render() {
-    const jwtToken = Cookies.get('jwt_token')
-    const {component: Component, ...rest} = this.props
-    return (
-      <Route
-        {...rest}
-        render={props =>
-          jwtToken ? <Component {...props} /> : <Redirect to="/login" />
-        }
-      />
-    )
+const ProtectedRoute = props => {
+  const jwtToken = Cookies.get('jwt_token')
+  if (jwtToken === undefined) {
+    return <Redirect to="/login" />
   }
+  return <Route {...props} />
 }
 
 export default ProtectedRoute
